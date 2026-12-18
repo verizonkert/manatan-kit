@@ -1,0 +1,10 @@
+.gradle/
+.kotlin/
+.idea/
+*.iml
+build/
+**/build/
+local.properties
+manatan-runtime-jni/target/
+*.cwasm
+*.tmp

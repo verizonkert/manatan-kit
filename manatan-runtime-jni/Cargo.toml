@@ -1,0 +1,15 @@
+[package]
+name = "manatan-runtime-jni"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+anyhow = "1.0"
+jni = "0.21"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+wasmtime = { version = "29.0", features = ["component-model"] }

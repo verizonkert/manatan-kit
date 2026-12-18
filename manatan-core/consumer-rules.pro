@@ -1,0 +1,3 @@
+-keep class com.manatan.kit.runtime.WasmtimeJniRuntime { *; }
+-keep class com.manatan.kit.runtime.WasmtimeJniRuntime$JniHostCallback { *; }
+-keepattributes Signature,InnerClasses
