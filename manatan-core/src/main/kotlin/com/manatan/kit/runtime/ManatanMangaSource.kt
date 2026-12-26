@@ -3,6 +3,8 @@ package com.manatan.kit.runtime
 import com.manatan.kit.host.HostNetRequest
 import com.manatan.kit.host.ManatanHostBridge
 import com.manatan.kit.model.AlternateCover
+import com.manatan.kit.model.AuthenticationRequest
+import com.manatan.kit.model.AuthenticationState
 import com.manatan.kit.model.CatalogItem
 import com.manatan.kit.model.FilterDefinition
 import com.manatan.kit.model.FilterValue
@@ -19,6 +21,7 @@ import com.manatan.kit.model.MangaPageImage
 import com.manatan.kit.model.MangaPagePayload
 import com.manatan.kit.model.MigratePayload
 import com.manatan.kit.model.Paged
+import com.manatan.kit.model.PreferenceDefinition
 import com.manatan.kit.model.ProcessedImage
 import com.manatan.kit.model.SearchRequestPayload
 import com.manatan.kit.model.SourceDescriptor
@@ -128,10 +131,51 @@ class ManatanMangaSource(
         payload = "{}",
     )
 
+    suspend fun getPreferences(): List<PreferenceDefinition> = callAndDecode(
+        exportName = "preferences",
+        payload = "{}",
+    )
+
+    suspend fun getAuthStatus(): AuthenticationState = withContext(Dispatchers.IO) {
+        val raw = instance.dispatch(sourceId = id, operation = "auth.status", requestJson = "{}")
+        ManatanJson.decodeFromString<AuthenticationState>(raw)
+    }
+
+    suspend fun authenticate(request: AuthenticationRequest): AuthenticationState =
+        withContext(Dispatchers.IO) {
+            val raw = instance.dispatch(
+                sourceId = id,
+                operation = "auth.login",
+                requestJson = ManatanJson.encodeToString(request),
+            )
+            ManatanJson.decodeFromString<AuthenticationState>(raw)
+        }
+
+    suspend fun logout(): AuthenticationState = withContext(Dispatchers.IO) {
+        val raw = instance.dispatch(sourceId = id, operation = "auth.logout", requestJson = "{}")
+        ManatanJson.decodeFromString<AuthenticationState>(raw)
+    }
+
     suspend fun getHome(): List<HomeSection> = callAndDecode(
         exportName = "manga-home",
         payload = "{}",
     )
+
+    suspend fun getItemUrl(manga: CatalogItem): String? = callAndDecode(
+        exportName = "manga-item-url",
+        payload = ManatanJson.encodeToString(MangaOnlyPayload(manga)),
+    )
+
+    suspend fun getChapterUrl(manga: CatalogItem, chapter: MangaChapter): String? = callAndDecode(
+        exportName = "manga-chapter-url",
+        payload = ManatanJson.encodeToString(MangaChapterPayload(manga, chapter)),
+    )
+
+    suspend fun prepareChapter(manga: CatalogItem, chapter: MangaChapter): MangaChapter =
+        callAndDecode(
+            exportName = "manga-prepare-chapter",
+            payload = ManatanJson.encodeToString(MangaChapterPayload(manga, chapter)),
+        )
 
     suspend fun handleUrl(url: String): UrlResolveResult? = callAndDecode(
         exportName = "manga-handle-url",

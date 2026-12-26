@@ -346,6 +346,84 @@ data class AuthenticationRequest(
     val interactive: Boolean = false,
 )
 
+@Serializable
+sealed interface PreferenceDefinition {
+    @Serializable
+    @SerialName("text")
+    data class Text(
+        val key: String,
+        val title: String,
+        val summary: String? = null,
+        val default: String = "",
+        val hint: String? = null,
+        val secure: Boolean = false,
+        val multiline: Boolean = false,
+    ) : PreferenceDefinition
+
+    @Serializable
+    @SerialName("switch")
+    data class Switch(
+        val key: String,
+        val title: String,
+        val summary: String? = null,
+        val default: Boolean = false,
+    ) : PreferenceDefinition
+
+    @Serializable
+    @SerialName("select")
+    data class Select(
+        val key: String,
+        val title: String,
+        val options: List<OptionItem>,
+        val default: String = "",
+    ) : PreferenceDefinition
+
+    @Serializable
+    @SerialName("multiSelect")
+    data class MultiSelect(
+        val key: String,
+        val title: String,
+        val summary: String? = null,
+        val options: List<OptionItem>,
+        val default: List<String> = emptyList(),
+    ) : PreferenceDefinition
+
+    @Serializable
+    @SerialName("number")
+    data class Number(
+        val key: String,
+        val title: String,
+        val summary: String? = null,
+        val default: Long,
+        val min: Long,
+        val max: Long,
+        val step: Long = 1L,
+    ) : PreferenceDefinition
+
+    @Serializable
+    @SerialName("info")
+    data class Info(
+        val title: String,
+        val summary: String? = null,
+    ) : PreferenceDefinition
+
+    @Serializable
+    @SerialName("link")
+    data class Link(
+        val key: String,
+        val title: String,
+        val url: String,
+        val summary: String? = null,
+    ) : PreferenceDefinition
+
+    @Serializable
+    @SerialName("group")
+    data class Group(
+        val title: String,
+        val preferences: List<PreferenceDefinition>,
+    ) : PreferenceDefinition
+}
+
 // Internal / guest operation request wrappers
 @Serializable
 internal data class ListRequestPayload(
