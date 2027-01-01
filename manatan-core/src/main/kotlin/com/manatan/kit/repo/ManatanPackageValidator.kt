@@ -49,6 +49,7 @@ object ManatanPackageValidator {
     private const val MAX_ICON_BYTES = 8L * 1024 * 1024
     private const val MAX_ASSET_BYTES = 32L * 1024 * 1024
     private const val MAX_TOTAL_ASSETS_BYTES = 128L * 1024 * 1024
+    private const val MAX_ZIP_ENTRIES = 1024
 
     private val ALLOWED_RATINGS = setOf("safe", "suggestive", "adult")
     private val FORBIDDEN_ASSET_EXTENSIONS = setOf("apk", "jar", "dex", "class", "so", "dll", "exe", "dylib")
@@ -84,6 +85,11 @@ object ManatanPackageValidator {
 
         ZipFile(file).use { zip ->
             val entries = zip.entries().asSequence().filter { !it.isDirectory }.toList()
+            if (entries.size > MAX_ZIP_ENTRIES) {
+                throw PackageValidationException(
+                    "Archive entry count (${entries.size}) exceeds limit ($MAX_ZIP_ENTRIES)",
+                )
+            }
             val entryMap = LinkedHashMap<String, ByteArray>(entries.size)
 
             for (entry in entries) {

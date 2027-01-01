@@ -52,7 +52,7 @@ afterEvaluate {
                 from(components["release"])
                 groupId = "com.manatan.kit"
                 artifactId = "manatan-core"
-                version = "0.1.0"
+                version = "0.2.0"
             }
         }
     }

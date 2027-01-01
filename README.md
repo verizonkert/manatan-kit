@@ -1,6 +1,6 @@
 # manatan-kit
 
-An Android / Kotlin library (`com.manatan.kit:manatan-core`)—similar in ergonomics to Mihon / Usagi extension kits—for reading Manatan v2 extension repositories (`manga.min.json`), verifying `.manatan2` packages, and executing `.manatan2` WebAssembly Component extensions (`manatan:extensions@2.0.0`).
+An Android / Kotlin library (`com.manatan.kit:manatan-core`)—similar in ergonomics to Mihon / Usagi extension kits—for reading Manatan v2 extension repositories (`manga.min.json`), verifying `.manatan2` packages, managing updates/rollback, and executing `.manatan2` WebAssembly Component extensions (`manatan:extensions@2.0.0`).
 
 `manatan-core` is packaged as an **Android Library (`.aar`)** with the native Wasmtime JNI runtime (`libmanatan_runtime_jni.so` for `arm64-v8a` and `x86_64`) pre-bundled inside `jniLibs/`. Apps using the library do **not** need Rust or the Android NDK installed.
 
@@ -14,7 +14,7 @@ Manatan manga extensions are hosted by [Manatan-Community/extensions](https://gi
 https://raw.githubusercontent.com/Manatan-Community/extensions/main/manga.min.json
 ```
 
-`ManatanRepoClient` parses `manga.min.json` into `List<RepoExtensionEntry>` and resolves relative `packageUrl` / `iconUrl` paths automatically.
+`ManatanRepoClient` parses `manga.min.json` into `List<RepoExtensionEntry>`, resolves relative `packageUrl` / `iconUrl` paths automatically, and supports conditional HTTP caching (`ETag` / `Last-Modified` / `304`), `forceRefresh = true`, `fetchRepositories(...)`, `headMetadata(...)`, and resumable `.part` downloads (`Range` / `206` / `416`).
 
 ---
 
@@ -44,7 +44,7 @@ And in your app's `build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    implementation("com.manatan.kit:manatan-core:0.1.0")
+    implementation("com.manatan.kit:manatan-core:0.2.0")
 }
 ```
 
@@ -59,21 +59,37 @@ dependencies {
 
 ```kotlin
 val repoUrl = "https://raw.githubusercontent.com/Manatan-Community/extensions/main/manga.min.json"
-val repoClient = ManatanRepoClient()
+val repoClient = ManatanRepoClient(
+    repoCacheDir = File(context.cacheDir, "repo_cache"),
+    downloadCacheDir = File(context.cacheDir, "dl_cache"),
+)
+val manager = ManatanExtensionManager(
+    extensionsDir = File(context.filesDir, "extensions"),
+    repoClient = repoClient,
+)
 
-// 1. Fetch repository index
+// 1. Fetch repository & install .manatan2 (SHA-256 + Ed25519 + closed-archive verified)
 val entries = repoClient.fetchRepository(repoUrl)
+val installed = manager.install(repoUrl, entries.first()) { read, total ->
+    // download progress callback
+}
 
-// 2. Download & verify .manatan2 (SHA-256 + Ed25519 signature + closed-archive check)
-val entry = entries.first()
-val pkgFile = File(context.filesDir, "extensions/${entry.id ?: entry.pkgName}.manatan2")
-val validatedPkg = repoClient.downloadAndValidate(repoUrl, entry, pkgFile)
+// 2. Check for updates (supports single/multi-repo, same-version rebuilds, breaking flags)
+val updateCheck = manager.checkUpdates(repoUrl)
+if (updateCheck.badgeCount > 0) {
+    manager.updateAll(repoUrl, includeBreaking = false)
+}
 
-// 3. Load into Wasmtime with .cwasm pre-compiled cache
-val cwasmCacheDir = File(context.cacheDir, "cwasm")
-val runtime = WasmtimeJniRuntime(cacheDir = cwasmCacheDir)
-val hostBridge = ManatanHostBridge(validatedPkg)
+// 3. Load into Wasmtime with .cwasm pre-compiled cache & persistent stores
+val validatedPkg = ManatanPackageValidator.validate(installed.file!!)
+val runtime = WasmtimeJniRuntime(cacheDir = File(context.cacheDir, "cwasm"))
+val hostBridge = ManatanHostBridge(
+    pkg = validatedPkg,
+    store = FileKeyValueStore(File(context.filesDir, "manatan_store")),
+    cookieStore = FileCookieStore(File(context.filesDir, "manatan_cookies.json")),
+)
 val instance = runtime.load(validatedPkg, hostBridge)
+manager.registerActiveInstance(installed.id, instance)
 
 // 4. Use the Mihon/Usagi-style source API
 val source = ManatanMangaSource(
@@ -97,7 +113,7 @@ val coverBytes = details.cover?.let { source.fetchImage(it) }
 
 ## Project Structure
 
-- **`manatan-core/`** — Android Library (`.aar`) containing models, repo reader, Ed25519 validator, host capability bridge (`OkHttp`, `Jsoup`, `CookieStore`, `KeyValueStore`), `ManatanMangaSource`, `WasmtimeJniRuntime`, and bundled `jniLibs/`.
+- **`manatan-core/`** — Android Library (`.aar`) containing models, repo client, `ManatanExtensionManager` (updates & rollback), Ed25519 validator, host capability bridge (`OkHttp`, `Jsoup`, `FileCookieStore`, `FileKeyValueStore`), `ManatanMangaSource`, `WasmtimeJniRuntime`, and bundled `jniLibs/`.
 - **`sample-app/`** — Jetpack Compose sample app demonstrating repository browsing, `.manatan2` installation, popular/latest/search grids, details, chapters, and page reader.
 - **`manatan-runtime-jni/`** — Rust `wasmtime` Component Model JNI crate bound to `wit/world.wit` (`manatan:extensions@2.0.0`).
 
