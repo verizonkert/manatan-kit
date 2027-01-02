@@ -56,11 +56,11 @@
         {
           "name": "manatan-core-0.2.0.aar",
           "url": "manatan-core-0.2.0.aar",
-          "size": 7732320,
-          "sha512": "844784c126355d4a8de2c5a9496273325375961208802b23a1b8d82452bfded81163c0bebd633043c859204248201d386abe974874009cfa362547850a44fb6f",
-          "sha256": "692beea1775b4e3ec6eafc007f4b939d81b82046edb9aa3860b1668782f2f0fa",
-          "sha1": "55817b5c6365b9ce4cc2d17025057ab7780f9edc",
-          "md5": "a3f94ece23ba756f95f80d5e682ce6e9"
+          "size": 8946848,
+          "sha512": "93cf1432716a4799108e1098507fbb70dfee0bb2bb9b663b822ad8b71503e6a7754b8ba665307e271d9dd729a2b2f012587bdbe1e31e66e3b24b2b044b3d2b74",
+          "sha256": "d762f2b85af526e9781abccb7b17e6b64214b35f0e35d5e4983fd0d63bdb4c97",
+          "sha1": "7f6bf4b597778f061b17e06d00211e164b8f9ef6",
+          "md5": "9e72ad993f35a41f78222a71705bf25b"
         }
       ]
     },
@@ -120,11 +120,11 @@
         {
           "name": "manatan-core-0.2.0.aar",
           "url": "manatan-core-0.2.0.aar",
-          "size": 7732320,
-          "sha512": "844784c126355d4a8de2c5a9496273325375961208802b23a1b8d82452bfded81163c0bebd633043c859204248201d386abe974874009cfa362547850a44fb6f",
-          "sha256": "692beea1775b4e3ec6eafc007f4b939d81b82046edb9aa3860b1668782f2f0fa",
-          "sha1": "55817b5c6365b9ce4cc2d17025057ab7780f9edc",
-          "md5": "a3f94ece23ba756f95f80d5e682ce6e9"
+          "size": 8946848,
+          "sha512": "93cf1432716a4799108e1098507fbb70dfee0bb2bb9b663b822ad8b71503e6a7754b8ba665307e271d9dd729a2b2f012587bdbe1e31e66e3b24b2b044b3d2b74",
+          "sha256": "d762f2b85af526e9781abccb7b17e6b64214b35f0e35d5e4983fd0d63bdb4c97",
+          "sha1": "7f6bf4b597778f061b17e06d00211e164b8f9ef6",
+          "md5": "9e72ad993f35a41f78222a71705bf25b"
         }
       ]
     },
