@@ -1,0 +1,152 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.manatan.kit",
+    "module": "manatan-core",
+    "version": "0.2.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.3.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.8.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.1"
+          }
+        },
+        {
+          "group": "com.squareup.okhttp3",
+          "module": "okhttp",
+          "version": {
+            "requires": "4.12.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "manatan-core-0.2.0.aar",
+          "url": "manatan-core-0.2.0.aar",
+          "size": 7732320,
+          "sha512": "844784c126355d4a8de2c5a9496273325375961208802b23a1b8d82452bfded81163c0bebd633043c859204248201d386abe974874009cfa362547850a44fb6f",
+          "sha256": "692beea1775b4e3ec6eafc007f4b939d81b82046edb9aa3860b1668782f2f0fa",
+          "sha1": "55817b5c6365b9ce4cc2d17025057ab7780f9edc",
+          "md5": "a3f94ece23ba756f95f80d5e682ce6e9"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.jsoup",
+          "module": "jsoup",
+          "version": {
+            "requires": "1.18.3"
+          }
+        },
+        {
+          "group": "org.bouncycastle",
+          "module": "bcprov-jdk18on",
+          "version": {
+            "requires": "1.80"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.8.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.1"
+          }
+        },
+        {
+          "group": "com.squareup.okhttp3",
+          "module": "okhttp",
+          "version": {
+            "requires": "4.12.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "manatan-core-0.2.0.aar",
+          "url": "manatan-core-0.2.0.aar",
+          "size": 7732320,
+          "sha512": "844784c126355d4a8de2c5a9496273325375961208802b23a1b8d82452bfded81163c0bebd633043c859204248201d386abe974874009cfa362547850a44fb6f",
+          "sha256": "692beea1775b4e3ec6eafc007f4b939d81b82046edb9aa3860b1668782f2f0fa",
+          "sha1": "55817b5c6365b9ce4cc2d17025057ab7780f9edc",
+          "md5": "a3f94ece23ba756f95f80d5e682ce6e9"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "manatan-core-0.2.0-sources.jar",
+          "url": "manatan-core-0.2.0-sources.jar",
+          "size": 30497,
+          "sha512": "3d90e0ed076dc50a189187ac62f9599893883891f7ca210c79c470c6cfff9ac6090b8b3365b2a26a0ee000adbd676c2b571dcb626acf1aa71d66686e94403ec8",
+          "sha256": "9f0c0f44bdd23fe7ef0bc4d472bd1e5c79e1c75a22b5c3cce415e2783390e720",
+          "sha1": "5cf3bcb3bdf07bfee35fde1c8473527a241a297a",
+          "md5": "0313c1d4fc4c60a5cb5cd6558a8014c3"
+        }
+      ]
+    }
+  ]
+}
