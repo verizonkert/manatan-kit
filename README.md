@@ -20,27 +20,21 @@ https://raw.githubusercontent.com/Manatan-Community/extensions/main/manga.min.js
 
 ## Using `manatan-core` in Your Android App
 
-### Option 1: Publish to `mavenLocal()`
+### Option 1: GitHub `mvn-repo` (Recommended)
 
-In this repo:
-
-```powershell
-gradle :manatan-core:publishToMavenLocal
-```
-
-Then in your app's `settings.gradle.kts`:
+Add the repository in your app's `settings.gradle.kts`:
 
 ```kotlin
 dependencyResolutionManagement {
     repositories {
-        mavenLocal()
+        maven { url = uri("https://raw.githubusercontent.com/verizonkert/manatan-kit/mvn-repo/") }
         mavenCentral()
         google()
     }
 }
 ```
 
-And in your app's `build.gradle.kts`:
+And add the dependency in your app's `build.gradle.kts`:
 
 ```kotlin
 dependencies {
@@ -48,7 +42,17 @@ dependencies {
 }
 ```
 
-### Option 2: Direct AAR / Gradle Module
+### Option 2: Publish to `mavenLocal()`
+
+In this repo:
+
+```powershell
+gradle :manatan-core:publishToMavenLocal
+```
+
+Then add `mavenLocal()` to your `settings.gradle.kts` and `implementation("com.manatan.kit:manatan-core:0.2.0")` to `build.gradle.kts`.
+
+### Option 3: Direct AAR / Gradle Module
 
 - Build the `.aar` with `gradle :manatan-core:assembleRelease` (output at `manatan-core/build/outputs/aar/manatan-core-release.aar`).
 - Or include `:manatan-core` as a module in your `settings.gradle.kts`.

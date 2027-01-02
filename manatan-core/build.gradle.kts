@@ -46,13 +46,20 @@ tasks.withType<Test> {
 }
 
 afterEvaluate {
+    val libVersion = System.getenv("LIB_VERSION")?.takeIf { it.isNotBlank() } ?: "0.2.0"
     publishing {
         publications {
             register<MavenPublication>("release") {
                 from(components["release"])
                 groupId = "com.manatan.kit"
                 artifactId = "manatan-core"
-                version = "0.2.0"
+                version = libVersion
+            }
+        }
+        repositories {
+            maven {
+                name = "localRepo"
+                url = uri(rootProject.layout.buildDirectory.dir("repo"))
             }
         }
     }
